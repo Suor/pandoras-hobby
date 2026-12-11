@@ -34,7 +34,7 @@
     q.onDeath = @(__original) function( _killer, _skill, _tile, _fatalityType ) {
 		//we want to make sure our drops happen, but we don't want to mess with the rest of the code
 		local dropTile = _tile;
-		if(dropTile == null)
+		if(dropTile == null && _killer != null)
 		{
 			dropTile = _killer.getTile();
 		}
