@@ -22,6 +22,7 @@ this.ph_dreadwolf_03_blueprint <- this.inherit("scripts/crafting/blueprint", {
 			}
 		];
 		this.init(ingredients);
+		this.PH_acceptArmoredDogs();
 	}
 
 	function onCraft( _stash )

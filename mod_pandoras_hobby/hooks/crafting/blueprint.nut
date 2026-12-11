@@ -3,9 +3,51 @@
     //add a new type field
     q.m.PH_Type  <- ::PandorasHobby.Blueprint.Type.Misc;
 
+    // A dog in armor counts as the dog: the ingredient becomes whichever of them the stash has
+    q.PH_acceptArmoredDogs <- function()
+    {
+        local armored = {
+            "accessory.wardog": ["armored_wardog_item", "heavily_armored_wardog_item"],
+            "accessory.warhound": ["armored_warhound_item", "heavily_armored_warhound_item"]
+        };
+        foreach (c in this.m.PreviewComponents)
+        {
+            local id = c.Instance.getID();
+            if (!(id in armored)) continue;
+            c.PH_Variants <- [c.Instance];
+            foreach (name in armored[id])
+                c.PH_Variants.push(::new("scripts/items/accessory/" + name));
+        }
+    }
+
+    q.PH_pickVariants <- function()
+    {
+        local stash = ::World.Assets.getStash();
+        foreach (c in this.m.PreviewComponents)
+        {
+            if (!("PH_Variants" in c)) continue;
+            c.Instance = c.PH_Variants[0];
+            foreach (v in c.PH_Variants)
+                if (stash.getItemByID(v.getID()) != null) { c.Instance = v; break; }
+        }
+    }
+
+    q.isCraftable = @(__original) function()
+    {
+        this.PH_pickVariants();
+        return __original();
+    }
+
+    q.getIngredients = @(__original) function()
+    {
+        this.PH_pickVariants();
+        return __original();
+    }
+
     //hook the crafting method to include new stat tracking for types
     q.craft = @(__original) function()
     {
+        this.PH_pickVariants();
         __original();
 
         if(this.m.PH_Type == ::PandorasHobby.Blueprint.Type.Misc) return;

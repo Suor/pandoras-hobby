@@ -17,6 +17,7 @@ this.ph_warwolf_02_blueprint <- this.inherit("scripts/crafting/blueprint", {
 			}
 		];
 		this.init(ingredients);
+		this.PH_acceptArmoredDogs();
 	}
 
 	function onCraft( _stash )
