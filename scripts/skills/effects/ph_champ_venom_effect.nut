@@ -92,7 +92,7 @@ this.ph_champ_venom_effect <- this.inherit("scripts/skills/skill", {
     function onUpdate( _properties )
     {
         this.skill.onUpdate( _properties );
-		if(!this.getContainer().getActor().getCurrentProperties().IsImmuneToPoison)
+		if(!this.getContainer().getActor().getCurrentProperties().IsImmuneToPoison && "HitpointRecoveryMult" in _properties)
         	_properties.HitpointRecoveryMult *= this.m.HitpointRecoveryMult;
     }
 
