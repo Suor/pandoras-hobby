@@ -23,8 +23,10 @@ this.ph_drill_00 <- this.inherit("scripts/retinue/ph_trainer", {
 		else
 		{
 			//Reforged doubles these bonuses
-			"Makes your men gain 40% more experience at level 1, with 4% less at each further level",
-			"Makes men in reserve never lose mood from not taking part in battles"
+			this.m.Effects = [
+				"Makes your men gain 40% more experience at level 1, with 4% less at each further level",
+				"Makes men in reserve never lose mood from not taking part in battles"
+			];
 		}
 
         this.m.Requirements = [
