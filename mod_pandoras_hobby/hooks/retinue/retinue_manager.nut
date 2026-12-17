@@ -250,16 +250,39 @@
 
 	q.PH_HasFollowerTypeWithSkill <- function(_type, _skill){
 		local f = this.PH_getFollowerAtIndex(_type);
-		if(f == null) return false;
-
-		return f.hasSkill(_skill);
+		return this.PH_noteMissing(_type, _skill, f != null && f.hasSkill(_skill));
 	}
 
 	q.PH_HasFollowerTypeWithExactSkill <- function(_type, _skill){
 		local f = this.PH_getFollowerAtIndex(_type);
-		if(f == null) return false;
+		return this.PH_noteMissing(_type, _skill, f != null && f.hasExactSkill(_skill));
+	}
 
-		return f.hasExactSkill(_skill);
+	// While PH_MissingSkills is a list, failed checks land there: they tell what locks a recipe
+	q.PH_noteMissing <- function(_type, _skill, _has)
+	{
+		if (!_has && ::PandorasHobby.PH_MissingSkills != null)
+			::PandorasHobby.PH_MissingSkills.push({Archetype = _type, Skill = _skill});
+		return _has;
+	}
+
+	// The trainings that would give the missing skills, as {Archetype, Name}
+	q.PH_getTrainingsFor <- function(_missing)
+	{
+		local ret = [];
+		foreach (m in _missing)
+		{
+			local f = this.PH_getFollowerAtIndex(m.Archetype), skills = 0;
+			foreach (t in this.m.PH_Trainers)
+			{
+				local s = t.getSkill();
+				if (t.getArchetype() != m.Archetype || (s & m.Skill) == 0 || (s & skills) != 0) continue;
+				if (f != null && f.hasSkill(s)) continue;
+				skills = skills | s;
+				ret.push({Archetype = m.Archetype, Name = t.getName()});
+			}
+		}
+		return ret;
 	}
 
 	q.PH_getFollowerAtIndex <- function(_ind)
