@@ -281,7 +281,7 @@ this.ph_follower_officer <- this.inherit("scripts/retinue/ph_follower", {
             }
         }
 
-        if(this.hasSkill(::PandorasHobby.Follower.Skill.Drill_BoostAttrib_2))
+        if(this.hasSkill(::PandorasHobby.Follower.Skill.Drill_BoostAttrib_3))
         {
             this.m.TooltipEffects.push("Will train at least 1 uninjured man a day, buffing to 3 of their attributes");
         }
