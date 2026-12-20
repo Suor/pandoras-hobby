@@ -43,7 +43,13 @@ this.ph_named_armor_upgrade <- this.inherit("scripts/items/armor_upgrades/armor_
 		}
 		else
 		{
-			return ::MSU.Array.rand(::Const.Strings.BanditLeaderNames) + "\'s " + ::MSU.Array.rand(this.m.NameList);
+			local vars = [
+				["randomname", ::MSU.Array.rand(::Const.Strings.CharacterNames)],
+				["randomtown", ::MSU.Array.rand(::Const.World.LocationNames.VillageWestern)]
+			];
+			local leader = this.buildTextFromTemplate(
+				::MSU.Array.rand(::Const.Strings.BanditLeaderNames), vars);
+			return leader + "\'s " + ::MSU.Array.rand(this.m.NameList);
 		}
 	}
 
