@@ -20,7 +20,7 @@ this.ph_drill_02 <- this.inherit("scripts/retinue/ph_trainer", {
         this.m.Requirements = [
 			{
 				IsSatisfied = false,
-				Text = "Intensive Training"
+				Text = "Personalized Training"
 			},
 			{
 				IsSatisfied = false,
