@@ -47,11 +47,15 @@ WorldCampfireScreenHireDialogModule.prototype.loadFromData = function (_data)
     {
         this.mDialogContainer.find(".title.has-no-sub-title.title-font-very-big.font-bold.font-bottom-shadow.font-color-title").text("Upgrade");
         this.mDetailsPanel.HireButton.find(".label").text("Upgrade");
+        this.mDetailsPanel.HireButton.bindTooltip({ contentType: 'msu-generic',
+            modId: 'mod_pandoras_hobby', elementId: 'UpgradeButton' });
     }
     else
     {
         this.mDialogContainer.find(".title.has-no-sub-title.title-font-very-big.font-bold.font-bottom-shadow.font-color-title").text("Hire Follower");
         this.mDetailsPanel.HireButton.find(".label").text("Hire");
+        this.mDetailsPanel.HireButton.bindTooltip({ contentType: 'ui-element',
+            elementId: TooltipIdentifier.WorldTownScreen.HireDialogModule.HireButton });
     }
 
 	ModPandora.WorldCampfireScreenHireDialogModule_loadFromData.call(this, _data);	
