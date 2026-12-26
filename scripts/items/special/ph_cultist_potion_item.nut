@@ -63,7 +63,7 @@ this.ph_cultist_potion_item <- this.inherit("scripts/items/item", {
         if( _actor.getSkills().hasSkill("effects.ph_barb_king_potion") )
         {
             //give them a crisis of faith! (permanent injury)
-			_actor.getSkills().add("scripts/skills/injury_permanent/ph_faith_crisis");
+			_actor.getSkills().add(::new("scripts/skills/injury_permanent/ph_faith_crisis"));
         }
 		
         if ( _actor.getSkills().hasSkill("trait.bright") )
